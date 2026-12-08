@@ -63,6 +63,4 @@ variable "region" {
   default = "eu-west-1"
 }
 
-variable "ssh_key_file" {
-  type = string
-}
+

@@ -7,7 +7,12 @@ on:
     paths:
       - 'terraform/**'
       - '.github/workflows/terraform-ci.yaml'
-    
+  pull_request:
+    branches:
+      - main
+    paths:
+      - 'terraform/**'
+      - '.github/workflows/terraform-ci.yaml'
 
 jobs:
   ci-terraform-workflow:
