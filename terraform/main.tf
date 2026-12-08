@@ -313,7 +313,6 @@ resource "aws_launch_template" "guestbook_lt" {
     name = aws_iam_instance_profile.ec2_profile.name
   }
   vpc_security_group_ids = [aws_security_group.ec2_sg.id]
-  key_name               = aws_key_pair.ssh_key.key_name
   user_data = base64encode(templatefile("userdata.sh", {
     s3_bucket         = var.bucket_name
     db_host           = aws_db_instance.guestbook_db.address
@@ -336,10 +335,6 @@ data "aws_ami" "ubuntu" {
   }
 }
 
-resource "aws_key_pair" "ssh_key" {
-  key_name   = "guestbook-key"
-  public_key = file(var.ssh_key_file)
-}
 
 # ==== ALB === #
 
